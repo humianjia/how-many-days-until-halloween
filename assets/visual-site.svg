@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Site information visual</title><desc id="d">Connected calendar cards for a countdown sitemap.</desc>
+  <rect width="900" height="640" rx="36" fill="#111514"/><path d="M0 446c168-58 318 4 486-48 160-48 276-8 414-62v304H0z" fill="#1d221c"/>
+  <g transform="translate(112 170)" fill="#f7ebd4"><rect width="210" height="150" rx="8"/><rect y="0" width="210" height="42" rx="8" fill="#ff7a1c"/><rect x="260" y="70" width="210" height="150" rx="8"/><rect x="260" y="70" width="210" height="42" rx="8" fill="#b7f35d"/><rect x="520" y="140" width="210" height="150" rx="8"/><rect x="520" y="140" width="210" height="42" rx="8" fill="#3b82c4"/></g>
+  <path d="M322 246h50M582 316h50" stroke="#f7ebd4" stroke-width="12" stroke-linecap="round"/>
+</svg>

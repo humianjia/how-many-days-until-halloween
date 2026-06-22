@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Easter countdown visual</title><desc id="d">Painted eggs, spring grass, and Easter calendar.</desc>
+  <rect width="900" height="640" rx="36" fill="#17352e"/><path d="M0 464c150-78 334 10 520-54 140-48 238-18 380-64v294H0z" fill="#244b33"/>
+  <g transform="translate(108 226)"><rect width="252" height="236" rx="8" fill="#fff6dd"/><rect width="252" height="58" rx="8" fill="#8bd3dd"/><text x="126" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="54" font-weight="700" fill="#17352e">E</text><text x="126" y="190" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="24" font-weight="700" fill="#416b55">EASTER</text></g>
+  <g transform="translate(472 184)"><ellipse cx="76" cy="170" rx="70" ry="126" fill="#f7d36b"/><path d="M20 150c44 34 74 34 112 0" stroke="#ff8e72" stroke-width="12" fill="none"/><ellipse cx="212" cy="170" rx="70" ry="126" fill="#b79cf2"/><path d="M154 134h116M164 184h96" stroke="#fff6dd" stroke-width="12"/></g>
+  <path d="M430 526c90-58 260-58 360 0" stroke="#8bd66b" stroke-width="24" stroke-linecap="round"/>
+</svg>

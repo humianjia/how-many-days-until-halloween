@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">School countdown visual</title><desc id="d">Notebook, pencil, and school calendar.</desc>
+  <rect width="900" height="640" rx="36" fill="#172333"/><path d="M0 456c154-52 322 0 486-46 164-46 288-12 414-52v282H0z" fill="#1f3a4d"/>
+  <g transform="translate(112 220)"><rect width="252" height="236" rx="8" fill="#fff7e6"/><rect width="252" height="58" rx="8" fill="#3b82c4"/><text x="126" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="62" font-weight="700" fill="#172333">1</text><text x="126" y="190" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="24" font-weight="700" fill="#36556b">JUNE</text></g>
+  <g transform="translate(500 166)"><rect width="238" height="310" rx="8" fill="#fff7e6"/><path d="M34 62h170M34 114h170M34 166h170M34 218h120" stroke="#3b82c4" stroke-width="10"/><path d="M260 54l44 22-132 254-54 28 10-60z" fill="#f1c16d"/><path d="M260 54l44 22" stroke="#172333" stroke-width="10"/></g>
+</svg>

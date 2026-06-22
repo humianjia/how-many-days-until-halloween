@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Utility tool visual</title><desc id="d">Calculator, stopwatch, and dashboard cards.</desc>
+  <rect width="900" height="640" rx="36" fill="#101826"/><path d="M0 450c160-48 330-20 496-64 150-40 270-12 404-52v306H0z" fill="#14243a"/>
+  <g transform="translate(100 196)"><rect width="260" height="280" rx="8" fill="#edf6ff"/><rect x="28" y="32" width="204" height="58" rx="8" fill="#101826"/><g fill="#3b82c4"><rect x="32" y="122" width="48" height="42" rx="8"/><rect x="106" y="122" width="48" height="42" rx="8"/><rect x="180" y="122" width="48" height="42" rx="8"/><rect x="32" y="186" width="48" height="42" rx="8"/><rect x="106" y="186" width="48" height="42" rx="8"/><rect x="180" y="186" width="48" height="42" rx="8"/></g></g>
+  <g transform="translate(520 188)"><circle cx="132" cy="132" r="116" fill="#edf6ff"/><circle cx="132" cy="132" r="88" fill="#101826"/><path d="M132 70v70l52 28" stroke="#8ed36a" stroke-width="12" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Mother's Day countdown visual</title><desc id="d">Flowers, card, and Mother's Day calendar.</desc>
+  <rect width="900" height="640" rx="36" fill="#261827"/><path d="M0 446c160-58 326 4 476-46 160-54 288-8 424-64v304H0z" fill="#3b2136"/>
+  <g transform="translate(106 226)"><rect width="252" height="236" rx="8" fill="#fff0f6"/><rect width="252" height="58" rx="8" fill="#d95f90"/><text x="126" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="58" font-weight="700" fill="#261827">2nd</text><text x="126" y="190" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="24" font-weight="700" fill="#7b3149">SUNDAY</text></g>
+  <g transform="translate(520 170)"><path d="M90 260V120" stroke="#76b86a" stroke-width="16"/><path d="M160 260V118" stroke="#76b86a" stroke-width="16"/><circle cx="90" cy="88" r="56" fill="#f28ab2"/><circle cx="160" cy="80" r="58" fill="#ffcf5a"/><circle cx="124" cy="132" r="52" fill="#fff0f6"/><rect x="50" y="254" width="150" height="76" rx="8" fill="#d95f90"/></g>
+</svg>

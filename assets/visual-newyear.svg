@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">New Year countdown visual</title><desc id="d">Midnight fireworks, clock, and January calendar.</desc>
+  <rect width="900" height="640" rx="36" fill="#101426"/><path d="M0 486c160-40 326-20 470-64 180-54 280-12 430-48v266H0z" fill="#15101e"/>
+  <g stroke="#f6d56f" stroke-width="8" stroke-linecap="round"><path d="M650 84v88M606 128h88M620 98l60 60M680 98l-60 60"/></g>
+  <g stroke="#66d8ff" stroke-width="6" stroke-linecap="round"><path d="M754 152v76M716 190h76M728 164l52 52M780 164l-52 52"/></g>
+  <g transform="translate(102 230)"><rect width="250" height="230" rx="8" fill="#fff5df"/><rect width="250" height="56" rx="8" fill="#d7a634"/><text x="125" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="66" font-weight="700" fill="#101426">1</text><text x="125" y="188" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="28" font-weight="700" fill="#5a4625">JANUARY</text></g>
+  <g transform="translate(482 226)"><circle cx="144" cy="144" r="126" fill="#f4ead4"/><circle cx="144" cy="144" r="104" fill="#15101e"/><path d="M144 70v82l58 36" stroke="#f6d56f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+</svg>

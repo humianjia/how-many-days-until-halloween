@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Summer countdown visual</title><desc id="d">Sun, waves, sunglasses, and summer calendar.</desc>
+  <rect width="900" height="640" rx="36" fill="#0f3b52"/><circle cx="670" cy="142" r="82" fill="#ffd35a"/><path d="M0 450c160-52 276 10 430-34 172-50 296-10 470-38v262H0z" fill="#0d8aa8"/><path d="M0 500c160-60 300 22 456-28 168-54 292 2 444-34v202H0z" fill="#f1c16d"/>
+  <g transform="translate(106 226)"><rect width="252" height="236" rx="8" fill="#fff6df"/><rect width="252" height="58" rx="8" fill="#0d8aa8"/><text x="126" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="58" font-weight="700" fill="#0f3b52">20</text><text x="126" y="190" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="24" font-weight="700" fill="#6a5228">JUNE</text></g>
+  <g transform="translate(500 358)"><path d="M0 42c58-58 170-58 228 0" stroke="#111514" stroke-width="24" fill="none"/><circle cx="66" cy="56" r="44" fill="#111514"/><circle cx="164" cy="56" r="44" fill="#111514"/></g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Halloween decoration visual</title><desc id="d">A decorated porch with pumpkins, lights, and paper bats.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#201312"/><stop offset="1" stop-color="#101312"/></linearGradient><linearGradient id="pumpkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb24a"/><stop offset="1" stop-color="#b9411d"/></linearGradient></defs>
+  <rect width="900" height="640" rx="36" fill="url(#bg)"/><path d="M0 468c128-46 266-4 410-48 164-50 304-8 490-74v294H0z" fill="#111514"/>
+  <g transform="translate(148 118)"><path d="M0 350h604v76H0z" fill="#2a1715"/><path d="M60 72h484v278H60z" fill="#f7ebd4"/><path d="M28 72h548L302 0z" fill="#ff7a1c"/><rect x="250" y="174" width="112" height="176" fill="#171211"/><rect x="94" y="130" width="96" height="96" rx="8" fill="#2d4732"/><rect x="414" y="130" width="96" height="96" rx="8" fill="#2d4732"/></g>
+  <g transform="translate(74 76)" fill="#201314"><path d="M0 52c32-18 54-18 86 0-26 4-38 18-43 42C38 70 26 56 0 52z"/><path d="M690 64c36-20 60-20 96 0-30 5-43 20-48 48-6-28-20-43-48-48z"/></g>
+  <g transform="translate(170 466)"><ellipse cx="66" cy="62" rx="66" ry="54" fill="url(#pumpkin)"/><path d="M66 12v98" stroke="#c74b1d" stroke-width="10"/><path d="M44 52l32-18-10 38zM88 34l34 20-30 18zM42 86c28 20 70 20 96 0" stroke="#201314" stroke-width="10" stroke-linecap="round"/></g>
+  <g transform="translate(638 448)"><ellipse cx="58" cy="58" rx="58" ry="48" fill="url(#pumpkin)"/><path d="M28 74c26 18 62 18 90 0" stroke="#201314" stroke-width="9" stroke-linecap="round"/></g>
+  <path d="M194 102c80 48 320 48 514 0" fill="none" stroke="#b7f35d" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 28"/>
+</svg>

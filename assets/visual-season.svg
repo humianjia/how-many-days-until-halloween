@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Season countdown visual</title><desc id="d">Seasonal leaves, sun, and calendar.</desc>
+  <rect width="900" height="640" rx="36" fill="#163325"/><path d="M0 450c160-62 320 8 480-48 168-58 284-12 420-66v304H0z" fill="#24462d"/>
+  <g transform="translate(112 226)"><rect width="252" height="236" rx="8" fill="#fff4d8"/><rect width="252" height="58" rx="8" fill="#6cb35d"/><text x="126" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="54" font-weight="700" fill="#163325">SEASON</text><text x="126" y="190" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="24" font-weight="700" fill="#5f4b24">COUNTDOWN</text></g>
+  <g transform="translate(520 170)"><circle cx="80" cy="76" r="64" fill="#ffd35a"/><path d="M180 72c70 30 98 92 60 166-78-12-122-80-60-166z" fill="#c95d24"/><path d="M90 226c76-8 138 24 166 96-76 22-148-6-166-96z" fill="#8ed36a"/></g>
+</svg>

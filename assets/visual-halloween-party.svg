@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Halloween party visual</title><desc id="d">Party lights, cupcakes, music, and a Halloween invitation card.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#211217"/><stop offset="1" stop-color="#101312"/></linearGradient><linearGradient id="invite" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7ebd4"/><stop offset="1" stop-color="#decba5"/></linearGradient></defs>
+  <rect width="900" height="640" rx="36" fill="url(#bg)"/><path d="M0 452c150-58 292 24 466-42 160-62 286-10 434-72v302H0z" fill="#111514"/>
+  <path d="M100 112c160 90 448 90 700 0" fill="none" stroke="#b7f35d" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <g transform="translate(92 142)"><rect width="292" height="360" rx="8" fill="url(#invite)"/><rect width="292" height="70" rx="8" fill="#ff7a1c"/><text x="146" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="56" font-weight="700" fill="#211514">Party</text><text x="146" y="200" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="24" font-weight="700" fill="#6d5844">THEMES + GAMES</text><path d="M60 270h168M60 318h112" stroke="#f05a28" stroke-width="12" stroke-linecap="round"/></g>
+  <g transform="translate(468 180)"><path d="M0 244h320v76H0z" fill="#2a1715"/><path d="M34 88h96l26 156H8z" fill="#f7ebd4"/><path d="M52 42h60l18 54H34z" fill="#ff7a1c"/><circle cx="82" cy="26" r="22" fill="#b7f35d"/><path d="M210 80h74l34 164H176z" fill="#f7ebd4"/><path d="M220 42h54l18 48h-90z" fill="#f05a7e"/><circle cx="247" cy="26" r="20" fill="#ff7a1c"/></g>
+  <g transform="translate(640 116)" fill="none" stroke="#f7ebd4" stroke-width="12" stroke-linecap="round"><path d="M0 130V26l82-20v102"/><circle cx="0" cy="146" r="28" fill="#f7ebd4"/><circle cx="82" cy="124" r="28" fill="#f7ebd4"/></g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+  <title id="title">Halloween countdown visual</title>
+  <desc id="desc">A stylized jack-o-lantern and countdown calendar for Halloween.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1516"/>
+      <stop offset="0.54" stop-color="#2a1715"/>
+      <stop offset="1" stop-color="#101312"/>
+    </linearGradient>
+    <linearGradient id="pumpkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb24a"/>
+      <stop offset="0.45" stop-color="#f36b1f"/>
+      <stop offset="1" stop-color="#a83c1d"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe46d"/>
+      <stop offset="1" stop-color="#ff7a1c"/>
+    </linearGradient>
+    <pattern id="stripe" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">
+      <rect width="34" height="34" fill="#121514"/>
+      <rect width="10" height="34" fill="#26372f"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="640" rx="36" fill="url(#sky)"/>
+  <path d="M0 438 C130 382 248 464 378 407 C538 337 674 383 900 318 L900 640 L0 640 Z" fill="#271512"/>
+  <path d="M0 485 C132 428 239 508 394 454 C545 402 689 439 900 389 L900 640 L0 640 Z" fill="#111514"/>
+  <path d="M74 86 H824 V186 H74 Z" fill="url(#stripe)" opacity="0.8"/>
+  <path d="M94 106 H804 V166 H94 Z" fill="#f7e9cf" opacity="0.06"/>
+
+  <g transform="translate(78 222)" filter="url(#soft)">
+    <rect x="0" y="0" width="292" height="292" rx="8" fill="#f4e6ca"/>
+    <rect x="0" y="0" width="292" height="62" rx="8" fill="#ff7a1c"/>
+    <path d="M0 54 H292 V72 H0 Z" fill="#321818" opacity="0.78"/>
+    <circle cx="54" cy="30" r="11" fill="#f4e6ca"/>
+    <circle cx="238" cy="30" r="11" fill="#f4e6ca"/>
+    <path d="M62 20 V-20 M230 20 V-20" stroke="#1d1717" stroke-width="14" stroke-linecap="round"/>
+    <text x="146" y="153" text-anchor="middle" font-family="Georgia, serif" font-size="74" font-weight="700" fill="#251817">31</text>
+    <text x="146" y="203" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="29" font-weight="700" fill="#5c3826">OCTOBER</text>
+    <path d="M45 232 H247" stroke="#ff7a1c" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(430 192)" filter="url(#soft)">
+    <path d="M216 8 C246 46 227 81 195 103 C179 75 187 39 216 8 Z" fill="#6d8a3b"/>
+    <path d="M160 42 C248 20 331 72 365 174 C405 293 324 399 200 407 C62 416 -23 323 12 197 C42 91 76 64 160 42 Z" fill="url(#pumpkin)"/>
+    <path d="M170 52 C119 114 113 332 173 396" fill="none" stroke="#bd451e" stroke-width="16" opacity="0.58"/>
+    <path d="M252 56 C294 116 302 319 244 394" fill="none" stroke="#bd451e" stroke-width="16" opacity="0.58"/>
+    <path d="M83 116 C47 202 59 306 121 379" fill="none" stroke="#ffb04f" stroke-width="9" opacity="0.28"/>
+    <path d="M326 132 C367 213 346 315 286 380" fill="none" stroke="#7d291a" stroke-width="10" opacity="0.35"/>
+    <path d="M101 173 L164 144 L143 211 Z" fill="#201314"/>
+    <path d="M271 143 L336 175 L294 213 Z" fill="#201314"/>
+    <path d="M212 198 L235 249 L184 249 Z" fill="#201314"/>
+    <path d="M91 292 C131 330 279 332 338 287 L318 343 L284 319 L254 357 L217 321 L181 358 L148 319 L113 344 Z" fill="#201314"/>
+    <path d="M112 296 C151 323 275 324 319 295 C276 324 151 321 112 296 Z" fill="url(#glow)" opacity="0.85"/>
+    <path d="M109 176 L153 156 L139 197 Z M285 158 L320 176 L295 199 Z M205 213 L219 240 L194 240 Z" fill="url(#glow)" opacity="0.95"/>
+  </g>
+
+  <g transform="translate(618 68)">
+    <path d="M0 62 L112 0 L224 62 L112 124 Z" fill="#b7f35d" opacity="0.18"/>
+    <path d="M28 62 L112 15 L196 62 L112 109 Z" fill="#b7f35d" opacity="0.38"/>
+  </g>
+  <path d="M670 506 H782 L804 550 L752 602 H631 L609 558 Z" fill="#b7f35d" opacity="0.16"/>
+  <path d="M46 548 H202 L226 590 H72 Z" fill="#ff7a1c" opacity="0.18"/>
+</svg>

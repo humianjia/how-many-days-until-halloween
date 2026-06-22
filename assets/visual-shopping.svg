@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d">
+  <title id="t">Shopping countdown visual</title><desc id="d">Sale tags, shopping bags, and Black Friday calendar.</desc>
+  <rect width="900" height="640" rx="36" fill="#111514"/><path d="M0 436c180-58 338 18 510-46 154-58 262-14 390-70v320H0z" fill="#21191a"/>
+  <g transform="translate(102 224)"><rect width="252" height="236" rx="8" fill="#f7ebd4"/><rect width="252" height="58" rx="8" fill="#111514"/><text x="126" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="54" font-weight="700" fill="#111514">SALE</text><text x="126" y="190" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="24" font-weight="700" fill="#7b2e1e">FRIDAY</text></g>
+  <g transform="translate(500 176)"><path d="M0 60h230l-34 230H34z" fill="#ff7a1c"/><path d="M62 60c0-70 106-70 106 0" fill="none" stroke="#f7ebd4" stroke-width="16"/><circle cx="176" cy="152" r="70" fill="#b7f35d"/><text x="176" y="166" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-weight="700" fill="#111514">%</text></g>
+</svg>
