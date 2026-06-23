@@ -642,7 +642,7 @@
       actions.innerHTML = "";
 
       var copy = document.createElement("button");
-      copy.className = "result-action";
+      copy.className = "result-action result-action--ghost";
       copy.type = "button";
       copy.textContent = "Copy";
       copy.addEventListener("click", function () {
@@ -650,7 +650,7 @@
       });
 
       var save = document.createElement("button");
-      save.className = "result-action";
+      save.className = "result-action result-action--primary";
       save.type = "button";
       save.textContent = "Save";
       save.setAttribute("data-save-idea", idea.id);
@@ -659,7 +659,7 @@
       });
 
       var similar = document.createElement("button");
-      similar.className = "result-action";
+      similar.className = "result-action result-action--secondary";
       similar.type = "button";
       similar.textContent = "Try similar";
       similar.addEventListener("click", function () {

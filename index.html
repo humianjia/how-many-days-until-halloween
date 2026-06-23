@@ -944,6 +944,7 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 10px;
+      align-items: center;
     }
 
     .result-action {
@@ -958,15 +959,62 @@
       font-weight: 800;
     }
 
-    .result-slot--primary .result-action:first-child,
-    .result-slot--primary .result-action:nth-child(2) {
-      border-color: rgba(255, 122, 28, 0.2);
-      background: rgba(255, 122, 28, 0.08);
+    .result-action--ghost {
+      border-color: rgba(247, 235, 212, 0.12);
+      background: rgba(17, 21, 20, 0.24);
+      color: var(--muted);
+    }
+
+    .result-action--secondary {
+      border-color: rgba(183, 243, 93, 0.16);
+      background: rgba(183, 243, 93, 0.08);
+      color: #eef8cc;
+    }
+
+    .result-action--primary {
+      border-color: rgba(255, 122, 28, 0.5);
+      background: linear-gradient(180deg, rgba(255, 122, 28, 0.92), rgba(232, 105, 20, 0.92));
+      color: #21110e;
+      box-shadow: 0 10px 18px rgba(255, 122, 28, 0.18);
+    }
+
+    .result-slot--primary .result-action--primary {
+      box-shadow: 0 12px 20px rgba(255, 122, 28, 0.22);
     }
 
     .result-action.is-saved {
       border-color: rgba(183, 243, 93, 0.42);
       color: var(--leaf);
+    }
+
+    .result-action--primary.is-saved {
+      border-color: rgba(183, 243, 93, 0.42);
+      background: linear-gradient(180deg, rgba(183, 243, 93, 0.9), rgba(154, 214, 64, 0.9));
+      color: #18210f;
+      box-shadow: 0 10px 18px rgba(183, 243, 93, 0.16);
+    }
+
+    .result-action:hover,
+    .result-action:focus-visible {
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .result-action--ghost:hover,
+    .result-action--ghost:focus-visible {
+      border-color: rgba(247, 235, 212, 0.22);
+      color: var(--paper);
+    }
+
+    .result-action--secondary:hover,
+    .result-action--secondary:focus-visible {
+      border-color: rgba(183, 243, 93, 0.28);
+      background: rgba(183, 243, 93, 0.13);
+    }
+
+    .result-action--primary:hover,
+    .result-action--primary:focus-visible {
+      box-shadow: 0 14px 24px rgba(255, 122, 28, 0.24);
     }
 
     .planning-utilities {
@@ -1741,9 +1789,9 @@
                         <span class="result-chip">Photo-ready</span>
                       </div>
                       <div class="result-actions">
-                        <button class="result-action" type="button" disabled>Copy</button>
-                        <button class="result-action" type="button" disabled>Save</button>
-                        <button class="result-action" type="button" disabled>Try similar</button>
+                        <button class="result-action result-action--ghost" type="button" disabled>Copy</button>
+                        <button class="result-action result-action--primary" type="button" disabled>Save</button>
+                        <button class="result-action result-action--secondary" type="button" disabled>Try similar</button>
                       </div>
                     </div>
                   </article>
@@ -1760,9 +1808,9 @@
                         <span class="result-chip">Easy to wear</span>
                       </div>
                       <div class="result-actions">
-                        <button class="result-action" type="button" disabled>Copy</button>
-                        <button class="result-action" type="button" disabled>Save</button>
-                        <button class="result-action" type="button" disabled>Try similar</button>
+                        <button class="result-action result-action--ghost" type="button" disabled>Copy</button>
+                        <button class="result-action result-action--primary" type="button" disabled>Save</button>
+                        <button class="result-action result-action--secondary" type="button" disabled>Try similar</button>
                       </div>
                     </div>
                   </article>
@@ -1779,9 +1827,9 @@
                         <span class="result-chip">Photo-first</span>
                       </div>
                       <div class="result-actions">
-                        <button class="result-action" type="button" disabled>Copy</button>
-                        <button class="result-action" type="button" disabled>Save</button>
-                        <button class="result-action" type="button" disabled>Try similar</button>
+                        <button class="result-action result-action--ghost" type="button" disabled>Copy</button>
+                        <button class="result-action result-action--primary" type="button" disabled>Save</button>
+                        <button class="result-action result-action--secondary" type="button" disabled>Try similar</button>
                       </div>
                     </div>
                   </article>
