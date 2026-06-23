@@ -1,8 +1,30 @@
 (function () {
+  var STORAGE_KEYS = {
+    theme: "daysUntilTheme",
+    filters: "halloweenCostumeFilters",
+    saved: "halloweenSavedIdeas",
+    tracker: "halloweenPrepTracker"
+  };
+
   function setText(selector, value) {
     document.querySelectorAll(selector).forEach(function (node) {
       node.textContent = value;
     });
+  }
+
+  function readStorage(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {}
   }
 
   function halloweenTarget(now) {
@@ -17,14 +39,14 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     try {
-      localStorage.setItem("daysUntilTheme", theme);
+      localStorage.setItem(STORAGE_KEYS.theme, theme);
     } catch (error) {}
   }
 
   function initTheme() {
     var saved = "spooky";
     try {
-      saved = localStorage.getItem("daysUntilTheme") || "spooky";
+      saved = localStorage.getItem(STORAGE_KEYS.theme) || "spooky";
     } catch (error) {}
     applyTheme(saved);
     document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
@@ -47,21 +69,81 @@
     var form = document.querySelector("[data-costume-generator]");
     var button = document.querySelector("[data-costume-generate]");
     var refresh = document.querySelector("[data-costume-refresh]");
-    var output = document.querySelector("[data-costume-output]");
-    var details = document.querySelector("[data-costume-details]");
-    var body = document.querySelector("[data-costume-body]");
-    var pieces = document.querySelector("[data-costume-pieces]");
+    var status = document.querySelector("[data-costume-status]");
+    var count = document.querySelector("[data-costume-count]");
     var tags = document.querySelector("[data-costume-tags]");
     var fallbackNote = document.querySelector("[data-costume-fallback]");
-    var status = document.querySelector("[data-costume-status]");
-    var card = document.querySelector("[data-costume-card]");
-    if (!form || !button || !refresh || !output || !details || !body || !pieces || !tags || !fallbackNote || !status || !card) {
+    var resultsRoot = document.querySelector("[data-costume-results]");
+    var savedList = document.querySelector("[data-saved-list]");
+    if (!form || !button || !refresh || !status || !count || !tags || !fallbackNote || !resultsRoot || !savedList) {
       return;
     }
 
-    var typingTimer = null;
+    var resultSlots = Array.prototype.slice.call(resultsRoot.querySelectorAll(".result-slot"));
+    var presetButtons = Array.prototype.slice.call(document.querySelectorAll("[data-costume-preset]"));
+    var savedPanel = document.getElementById("saved-ideas");
+    var typingTimers = [];
     var statusTimer = null;
     var ideaHistory = [];
+    var currentResults = [];
+
+    var defaultFilters = {
+      audience: "family",
+      style: "funny",
+      effort: "easy",
+      weather: "warm",
+      safety: "school-safe",
+      color: "orange-black"
+    };
+
+    var presetMap = {
+      "kids-spooky": {
+        audience: "kids",
+        style: "spooky",
+        effort: "easy",
+        weather: "walking",
+        safety: "school-safe",
+        color: "moonlight"
+      },
+      "family-warm": {
+        audience: "family",
+        style: "cute",
+        effort: "easy",
+        weather: "warm",
+        safety: "photo",
+        color: "orange-black"
+      },
+      "last-minute": {
+        audience: "adults",
+        style: "funny",
+        effort: "last-minute",
+        weather: "mild",
+        safety: "budget",
+        color: "orange-black"
+      },
+      "school-safe": {
+        audience: "classroom",
+        style: "cute",
+        effort: "easy",
+        weather: "indoor",
+        safety: "school-safe",
+        color: "candy"
+      },
+      "couples-photo": {
+        audience: "couples",
+        style: "creative",
+        effort: "medium",
+        weather: "mild",
+        safety: "photo",
+        color: "moonlight"
+      }
+    };
+
+    var slotConfigs = [
+      { label: "Best match", effortOverride: null, styleShift: null, note: "Strongest fit for your current filters." },
+      { label: "Lower effort", effortOverride: "easy", styleShift: null, note: "Simpler setup with fewer moving parts." },
+      { label: "More creative", effortOverride: "medium", styleShift: "creative", note: "More visual styling and a stronger prop story." }
+    ];
 
     var labelMap = {
       audience: {
@@ -193,26 +275,22 @@
       "last-minute": {
         title: "last-minute",
         build: "Start with basics most people already own and add only one costume anchor plus one fast prop.",
-        materials: ["black basics", "paper cutouts", "safety pins", "face stickers", "simple tote"],
-        time: "10 to 20 minutes"
+        materials: ["black basics", "paper cutouts", "safety pins", "face stickers", "simple tote"]
       },
       easy: {
         title: "easy-build",
         build: "Use one key clothing layer, one accessory zone, and one prop so the costume stays simple but finished.",
-        materials: ["felt shapes", "fabric tape", "headband base", "scarf or cape", "printed label"],
-        time: "20 to 40 minutes"
+        materials: ["felt shapes", "fabric tape", "headband base", "scarf or cape", "printed label"]
       },
       medium: {
         title: "medium-effort",
         build: "Add coordinated layers, cleaner finishes, and a prop that makes the story more obvious.",
-        materials: ["paint pen details", "stitched patches", "trim ribbon", "structured prop", "matching shoes"],
-        time: "45 to 90 minutes"
+        materials: ["paint pen details", "stitched patches", "trim ribbon", "structured prop", "matching shoes"]
       },
       statement: {
         title: "statement look",
         build: "Give the costume a strong silhouette, one hero accessory, and a more deliberate color story.",
-        materials: ["tailored outer layer", "showpiece prop", "textured trim", "metallic accents", "styled footwear"],
-        time: "90+ minutes"
+        materials: ["tailored outer layer", "showpiece prop", "textured trim", "metallic accents", "styled footwear"]
       }
     };
 
@@ -281,27 +359,6 @@
       }
     };
 
-    var fallbackIdeas = [
-      {
-        title: "Cozy scarecrow remix",
-        summary: "Start with flannel, denim, and a soft straw hat so the look stays easy to wear while still feeling seasonal.",
-        body: "This fallback keeps the silhouette simple and works well for families, classrooms, and neighborhood events.",
-        pieces: ["felt patches", "soft scarf", "warm shoes", "small candy bag"]
-      },
-      {
-        title: "Quick black cat setup",
-        summary: "Use black basics, add soft ears and a tail clip, and let one small prop make the costume feel finished.",
-        body: "This is the fastest backup when you want something readable, warm, and low-prep.",
-        pieces: ["ear headband", "tail clip", "dark sneakers", "mini lantern"]
-      },
-      {
-        title: "Family pumpkin lineup",
-        summary: "Mix orange layers, green details, and one leaf accent per person for a classic group answer.",
-        body: "It scales well from two people to a whole group and is easy to photograph.",
-        pieces: ["green beanie", "leaf collar", "pumpkin sign", "crossbody candy tote"]
-      }
-    ];
-
     var totalIdeas = Object.keys(conceptBlocks).reduce(function (sum, key) {
       return sum + conceptBlocks[key].length;
     }, 0) * 3 * 4 * 4 * 5 * 5;
@@ -311,25 +368,30 @@
     }
 
     function clearTimers() {
-      if (typingTimer) {
-        clearTimeout(typingTimer);
-        typingTimer = null;
-      }
+      typingTimers.forEach(function (id) {
+        clearTimeout(id);
+      });
+      typingTimers = [];
       if (statusTimer) {
         clearTimeout(statusTimer);
         statusTimer = null;
       }
     }
 
-    function readSelection() {
-      return {
-        audience: form.elements.audience.value,
-        style: form.elements.style.value,
-        effort: form.elements.effort.value,
-        weather: form.elements.weather.value,
-        safety: form.elements.safety.value,
-        color: form.elements.color.value
-      };
+    function saveFilters(selection) {
+      writeStorage(STORAGE_KEYS.filters, selection);
+    }
+
+    function loadFilters() {
+      return readStorage(STORAGE_KEYS.filters, defaultFilters);
+    }
+
+    function saveIdeas(ideas) {
+      writeStorage(STORAGE_KEYS.saved, ideas);
+    }
+
+    function loadIdeas() {
+      return readStorage(STORAGE_KEYS.saved, []);
     }
 
     function uniqueParts(list, limit) {
@@ -345,6 +407,26 @@
       return out.slice(0, limit);
     }
 
+    function applySelection(selection) {
+      Object.keys(defaultFilters).forEach(function (key) {
+        if (selection[key] && form.elements[key]) {
+          form.elements[key].value = selection[key];
+        }
+      });
+      saveFilters(readSelection());
+    }
+
+    function readSelection() {
+      return {
+        audience: form.elements.audience.value,
+        style: form.elements.style.value,
+        effort: form.elements.effort.value,
+        weather: form.elements.weather.value,
+        safety: form.elements.safety.value,
+        color: form.elements.color.value
+      };
+    }
+
     function renderTags(selection) {
       tags.innerHTML = "";
       ["audience", "style", "effort", "weather"].forEach(function (key, index) {
@@ -355,16 +437,6 @@
       });
     }
 
-    function renderPieces(list) {
-      pieces.innerHTML = "";
-      list.forEach(function (item) {
-        var chip = document.createElement("span");
-        chip.className = "result-chip";
-        chip.textContent = item;
-        pieces.appendChild(chip);
-      });
-    }
-
     function typeText(node, text, speed, done) {
       var index = 0;
       node.textContent = "";
@@ -372,24 +444,12 @@
         node.textContent = text.slice(0, index);
         if (index < text.length) {
           index += 1;
-          typingTimer = window.setTimeout(step, speed);
+          typingTimers.push(window.setTimeout(step, speed));
         } else if (done) {
           done();
         }
       }
       step();
-    }
-
-    function setThinkingState(selection) {
-      clearTimers();
-      card.classList.add("is-thinking");
-      fallbackNote.hidden = true;
-      status.textContent = "Scanning " + totalIdeas + "+ local Halloween combinations for " + labelMap.audience[selection.audience].toLowerCase() + " matches...";
-      output.textContent = "Building your costume direction...";
-      details.textContent = "Balancing vibe, effort, weather, and safety so the answer feels tailored.";
-      body.textContent = "Generating a named concept, a build path, and quick styling notes.";
-      renderPieces(["Matching audience profile", "Checking effort fit", "Filtering by weather", "Prioritizing readable details"]);
-      renderTags(selection);
     }
 
     function buildIdea(selection) {
@@ -401,17 +461,7 @@
       var color = colorMap[selection.color];
       var title = labelMap.style[selection.style] + " " + concept.noun + " " + directionMap[selection.audience];
       var summary = "Try a " + title.toLowerCase() + " built as a " + concept.role + " " + vibe.tone + ".";
-      var bodyText = concept.setup + " " + vibe.body + " " + effort.build + " " + weather.line + " " + safety.line + " " + color.line;
-      var partPool = uniqueParts(
-        concept.accents
-          .concat(vibe.extras)
-          .concat(effort.materials)
-          .concat(weather.pieces)
-          .concat(safety.pieces)
-          .concat(color.accents),
-        4
-      );
-
+      var body = concept.setup + " " + vibe.body + " " + effort.build + " " + weather.line + " " + safety.line + " " + color.line;
       return {
         id: [
           selection.audience,
@@ -425,30 +475,44 @@
         ].join("|"),
         title: title,
         summary: summary,
-        body: bodyText,
-        pieces: partPool,
-        fallback: false
+        body: body,
+        pieces: uniqueParts(
+          concept.accents
+            .concat(vibe.extras)
+            .concat(effort.materials)
+            .concat(weather.pieces)
+            .concat(safety.pieces)
+            .concat(color.accents),
+          4
+        ),
+        selection: selection
       };
     }
 
-    function buildFallback(selection) {
-      var fallback = sample(fallbackIdeas);
-      return {
-        id: "fallback|" + selection.audience + "|" + fallback.title,
-        title: fallback.title,
-        summary: fallback.summary,
-        body: fallback.body + " This fallback is broad on purpose, but it still respects your " + labelMap.effort[selection.effort].toLowerCase() + " and " + labelMap.weather[selection.weather].toLowerCase() + " filters.",
-        pieces: fallback.pieces,
-        fallback: true
+    function buildVariantSelection(baseSelection, config) {
+      var variant = {
+        audience: baseSelection.audience,
+        style: config.styleShift || baseSelection.style,
+        effort: config.effortOverride || baseSelection.effort,
+        weather: baseSelection.weather,
+        safety: baseSelection.safety,
+        color: baseSelection.color
       };
+      if (config.effortOverride === "easy" && baseSelection.effort === "last-minute") {
+        variant.effort = "last-minute";
+      }
+      if (config.styleShift === "creative" && baseSelection.style === "creative") {
+        variant.style = "creative";
+      }
+      return variant;
     }
 
-    function findFreshIdea(selection) {
-      var attempts = 18;
+    function findFreshIdea(selection, slotKey) {
+      var attempts = 16;
       var pick = null;
       while (attempts > 0) {
         pick = buildIdea(selection);
-        if (ideaHistory.indexOf(pick.id) === -1) {
+        if (ideaHistory.indexOf(slotKey + "|" + pick.id) === -1) {
           return pick;
         }
         attempts -= 1;
@@ -456,63 +520,341 @@
       return pick;
     }
 
-    function rememberIdea(id) {
-      ideaHistory.push(id);
-      if (ideaHistory.length > 36) {
-        ideaHistory.shift();
+    function rememberSet(results) {
+      results.forEach(function (entry) {
+        ideaHistory.push(entry.slotKey + "|" + entry.idea.id);
+      });
+      if (ideaHistory.length > 72) {
+        ideaHistory = ideaHistory.slice(ideaHistory.length - 72);
       }
     }
 
-    function animateResult(result, selection) {
-      renderTags(selection);
-      renderPieces(result.pieces);
-      fallbackNote.hidden = !result.fallback;
-      status.textContent = "Composing an answer that matches " + labelMap.style[selection.style].toLowerCase() + ", " + labelMap.effort[selection.effort].toLowerCase() + ", and " + labelMap.weather[selection.weather].toLowerCase() + ".";
-      output.textContent = result.title;
-      details.textContent = "";
-      body.textContent = "";
-      card.classList.add("is-thinking");
-
-      statusTimer = window.setTimeout(function () {
-        typeText(details, result.summary, 18, function () {
-          status.textContent = "Adding build notes and finishing details...";
-          typeText(body, result.body, 9, function () {
-            card.classList.remove("is-thinking");
-            status.textContent = "Generated from " + totalIdeas + "+ local combinations. Use Another one to explore a different direction.";
-          });
+    function updateSavedButtons(savedIdeas) {
+      Array.prototype.forEach.call(resultsRoot.querySelectorAll("[data-save-idea]"), function (buttonNode) {
+        var ideaId = buttonNode.getAttribute("data-save-idea");
+        var exists = savedIdeas.some(function (item) {
+          return item.id === ideaId;
         });
-      }, 320);
+        buttonNode.classList.toggle("is-saved", exists);
+        buttonNode.textContent = exists ? "Saved" : "Save";
+      });
     }
 
-    function generate() {
-      var selection = readSelection();
+    function renderSavedIdeas() {
+      var savedIdeas = loadIdeas();
+      savedList.innerHTML = "";
+      if (!savedIdeas.length) {
+        var empty = document.createElement("p");
+        empty.className = "saved-empty";
+        empty.textContent = "No saved costume ideas yet.";
+        savedList.appendChild(empty);
+        updateSavedButtons(savedIdeas);
+        return;
+      }
+
+      savedIdeas.slice(0, 5).forEach(function (item) {
+        var wrap = document.createElement("article");
+        wrap.className = "saved-item";
+        wrap.innerHTML = "<strong>" + item.title + "</strong><p>" + item.summary + "</p>";
+        var actions = document.createElement("div");
+        actions.className = "saved-actions";
+
+        var copy = document.createElement("button");
+        copy.className = "result-action";
+        copy.type = "button";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          copyIdea(item);
+        });
+
+        var reopen = document.createElement("button");
+        reopen.className = "result-action";
+        reopen.type = "button";
+        reopen.textContent = "Open";
+        reopen.addEventListener("click", function () {
+          applySelection(item.selection || defaultFilters);
+          status.textContent = "Loaded a saved idea. Generate again to build a fresh set around it.";
+          if (savedPanel && typeof savedPanel.open !== "undefined") {
+            savedPanel.open = true;
+          }
+          window.location.hash = "planning-tools";
+        });
+
+        var remove = document.createElement("button");
+        remove.className = "result-action";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", function () {
+          var updated = loadIdeas().filter(function (saved) {
+            return saved.id !== item.id;
+          });
+          saveIdeas(updated);
+          renderSavedIdeas();
+        });
+
+        actions.appendChild(copy);
+        actions.appendChild(reopen);
+        actions.appendChild(remove);
+        wrap.appendChild(actions);
+        savedList.appendChild(wrap);
+      });
+
+      updateSavedButtons(savedIdeas);
+    }
+
+    function copyText(text, buttonNode) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (buttonNode) {
+            var old = buttonNode.textContent;
+            buttonNode.textContent = "Copied";
+            window.setTimeout(function () {
+              buttonNode.textContent = old;
+            }, 1200);
+          }
+        });
+      }
+    }
+
+    function copyIdea(idea, buttonNode) {
+      var text = idea.title + "\n\n" + idea.summary + "\n" + idea.body + "\n\n" + idea.pieces.join(", ");
+      copyText(text, buttonNode);
+    }
+
+    function saveIdea(idea) {
+      var savedIdeas = loadIdeas();
+      var exists = savedIdeas.some(function (item) {
+        return item.id === idea.id;
+      });
+      if (!exists) {
+        savedIdeas.unshift(idea);
+        saveIdeas(savedIdeas.slice(0, 8));
+      }
+      renderSavedIdeas();
+      if (savedPanel && typeof savedPanel.open !== "undefined") {
+        savedPanel.open = true;
+      }
+      status.textContent = "Saved to your shortlist on this device.";
+    }
+
+    function attachCardActions(slotNode, idea, selection) {
+      var actions = slotNode.querySelector(".result-actions");
+      actions.innerHTML = "";
+
+      var copy = document.createElement("button");
+      copy.className = "result-action";
+      copy.type = "button";
+      copy.textContent = "Copy";
+      copy.addEventListener("click", function () {
+        copyIdea(idea, copy);
+      });
+
+      var save = document.createElement("button");
+      save.className = "result-action";
+      save.type = "button";
+      save.textContent = "Save";
+      save.setAttribute("data-save-idea", idea.id);
+      save.addEventListener("click", function () {
+        saveIdea(idea);
+      });
+
+      var similar = document.createElement("button");
+      similar.className = "result-action";
+      similar.type = "button";
+      similar.textContent = "Try similar";
+      similar.addEventListener("click", function () {
+        applySelection(selection);
+        generateSet(true, selection);
+      });
+
+      actions.appendChild(copy);
+      actions.appendChild(save);
+      actions.appendChild(similar);
+    }
+
+    function renderSlot(slotNode, slotConfig, idea) {
+      slotNode.querySelector(".slot-label").textContent = slotConfig.label;
+      slotNode.querySelector("strong").textContent = idea.title;
+      slotNode.querySelector(".result-card p:not(.result-body)").textContent = idea.summary;
+      slotNode.querySelector(".result-body").textContent = idea.body;
+      var chipsWrap = slotNode.querySelector(".result-list");
+      chipsWrap.innerHTML = "";
+      idea.pieces.forEach(function (piece) {
+        var chip = document.createElement("span");
+        chip.className = "result-chip";
+        chip.textContent = piece;
+        chipsWrap.appendChild(chip);
+      });
+      attachCardActions(slotNode, idea, idea.selection);
+    }
+
+    function setThinkingState(selection) {
+      clearTimers();
+      fallbackNote.hidden = true;
+      count.textContent = "Preparing 3 matched results out of " + totalIdeas + "+ possible local combinations.";
+      status.textContent = "Scanning ideas for " + labelMap.audience[selection.audience].toLowerCase() + ", " + labelMap.style[selection.style].toLowerCase() + ", and " + labelMap.effort[selection.effort].toLowerCase() + " fits...";
+      renderTags(selection);
+      resultSlots.forEach(function (slotNode, index) {
+        var card = slotNode.querySelector(".result-card");
+        card.classList.add("is-thinking");
+        slotNode.querySelector("strong").textContent = index === 0 ? "Building your best match..." : index === 1 ? "Finding a faster option..." : "Composing a bolder option...";
+        slotNode.querySelector(".result-card p:not(.result-body)").textContent = "Matching costume direction to your filters.";
+        slotNode.querySelector(".result-body").textContent = "Checking audience, weather, effort, and styling tradeoffs.";
+      });
+    }
+
+    function animateSlot(slotNode, slotConfig, idea, done) {
+      var card = slotNode.querySelector(".result-card");
+      var titleNode = slotNode.querySelector("strong");
+      var summaryNode = slotNode.querySelector(".result-card p:not(.result-body)");
+      var bodyNode = slotNode.querySelector(".result-body");
+      titleNode.textContent = idea.title;
+      summaryNode.textContent = "";
+      bodyNode.textContent = "";
+      attachCardActions(slotNode, idea, idea.selection);
+      typeText(summaryNode, idea.summary + " " + slotConfig.note, 14, function () {
+        typeText(bodyNode, idea.body, 8, function () {
+          renderSlot(slotNode, slotConfig, idea);
+          card.classList.remove("is-thinking");
+          if (done) {
+            done();
+          }
+        });
+      });
+    }
+
+    function generateSet(useSavedSelection, explicitSelection) {
+      var selection = explicitSelection || readSelection();
+      saveFilters(selection);
       setThinkingState(selection);
+      currentResults = [];
+      resultsRoot.scrollIntoView({ block: "nearest", behavior: "smooth" });
 
       statusTimer = window.setTimeout(function () {
-        var result = findFreshIdea(selection);
-        if (!result) {
-          result = buildFallback(selection);
+        var built = slotConfigs.map(function (config, index) {
+          var variantSelection = buildVariantSelection(selection, config);
+          var idea = findFreshIdea(variantSelection, String(index));
+          idea.selection = variantSelection;
+          return {
+            slotKey: String(index),
+            config: config,
+            idea: idea
+          };
+        });
+
+        rememberSet(built);
+        currentResults = built.map(function (entry) {
+          return entry.idea;
+        });
+
+        var i = 0;
+        function next() {
+          if (i >= built.length) {
+            renderSavedIdeas();
+            status.textContent = "Saved state is active. Copy, save, or generate another set.";
+            count.textContent = "Showing 3 options tailored to your current filters.";
+            return;
+          }
+          animateSlot(resultSlots[i], built[i].config, built[i].idea, function () {
+            i += 1;
+            next();
+          });
         }
-        if (!result || !result.title) {
-          result = buildFallback(selection);
-        }
-        rememberIdea(result.id);
-        animateResult(result, selection);
-      }, 760);
+        next();
+      }, 620);
     }
+
+    function initPresets() {
+      presetButtons.forEach(function (buttonNode) {
+        buttonNode.addEventListener("click", function () {
+          var preset = presetMap[buttonNode.getAttribute("data-costume-preset")];
+          if (!preset) {
+            return;
+          }
+          applySelection(preset);
+          generateSet(true, preset);
+        });
+      });
+    }
+
+    function initTracker() {
+      var trackerPanel = document.getElementById("prep-tracker");
+      var progressNode = document.querySelector("[data-tracker-progress]");
+      var barNode = document.querySelector("[data-tracker-bar]");
+      var noteNode = document.querySelector("[data-tracker-note]");
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll("[data-tracker-item]"));
+      if (!progressNode || !barNode || !noteNode || !checkboxes.length) {
+        return;
+      }
+
+      function loadTracker() {
+        return readStorage(STORAGE_KEYS.tracker, {
+          costume: false,
+          candy: false,
+          decor: false,
+          route: false,
+          weather: false,
+          camera: false
+        });
+      }
+
+      function saveTracker(state) {
+        writeStorage(STORAGE_KEYS.tracker, state);
+      }
+
+      function renderTracker() {
+        var state = loadTracker();
+        var done = 0;
+        checkboxes.forEach(function (checkbox) {
+          checkbox.checked = !!state[checkbox.getAttribute("data-tracker-item")];
+          if (checkbox.checked) {
+            done += 1;
+          }
+        });
+        var total = checkboxes.length;
+        progressNode.textContent = done + " / " + total + " done";
+        barNode.style.width = (done / total) * 100 + "%";
+        if (trackerPanel && typeof trackerPanel.open !== "undefined" && done > 0) {
+          trackerPanel.open = true;
+        }
+        noteNode.textContent = done === total ? "Nice. Your Halloween prep tracker is complete on this device." : done === 0 ? "Your progress is stored locally in this browser." : "Keep going. " + (total - done) + " prep item" + (total - done === 1 ? "" : "s") + " left.";
+      }
+
+      checkboxes.forEach(function (checkbox) {
+        checkbox.addEventListener("change", function () {
+          var state = loadTracker();
+          state[checkbox.getAttribute("data-tracker-item")] = checkbox.checked;
+          saveTracker(state);
+          renderTracker();
+        });
+      });
+
+      renderTracker();
+    }
+
+    Array.prototype.slice.call(form.querySelectorAll("[data-costume-input]")).forEach(function (input) {
+      input.addEventListener("change", function () {
+        saveFilters(readSelection());
+      });
+    });
 
     button.addEventListener("click", function () {
-      generate();
+      generateSet(false);
     });
 
     refresh.addEventListener("click", function () {
-      generate();
+      generateSet(false);
     });
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      generate();
+      generateSet(false);
     });
+
+    applySelection(loadFilters());
+    renderSavedIdeas();
+    initPresets();
+    initTracker();
   }
 
   function initTrickOrTreatLookup() {

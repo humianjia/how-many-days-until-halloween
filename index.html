@@ -573,51 +573,27 @@
       gap: 12px;
     }
 
-    .grid.three {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .generator-form {
+    .planning-shell {
       display: grid;
       gap: 14px;
-    }
-
-    .control-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: grid;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .field-label {
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0;
-      text-transform: uppercase;
     }
 
     .tool-panel {
       border: 1px solid var(--line);
       border-radius: 8px;
       background: rgba(247, 235, 212, 0.055);
-      padding: 20px;
+      padding: 18px;
       min-width: 0;
     }
 
     .tool-panel h3 {
-      font-size: 1.3rem;
+      font-size: 1.22rem;
       margin-top: 8px;
     }
 
     .tool-panel .muted {
       color: var(--muted);
-      margin: 10px 0 0;
+      margin: 8px 0 0;
     }
 
     .tool-panel label {
@@ -628,7 +604,7 @@
     .tool-panel input,
     .tool-panel select {
       width: 100%;
-      min-height: 46px;
+      min-height: 44px;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: rgba(17, 21, 20, 0.74);
@@ -641,6 +617,117 @@
       color: #161311;
     }
 
+    .planning-hero {
+      display: grid;
+      gap: 14px;
+    }
+
+    .generator-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    .generator-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .generator-intro {
+      max-width: 640px;
+    }
+
+    .generator-intro .muted {
+      max-width: 56ch;
+    }
+
+    .generator-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 235, 212, 0.16);
+      background: rgba(17, 21, 20, 0.4);
+      color: var(--leaf);
+      font-size: 0.83rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .generator-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quick-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-pick {
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 235, 212, 0.16);
+      background: rgba(247, 235, 212, 0.05);
+      color: var(--paper);
+      cursor: pointer;
+      font-size: 0.81rem;
+      font-weight: 800;
+    }
+
+    .generator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .generator-sidecar {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .generator-note {
+      border: 1px solid rgba(183, 243, 93, 0.16);
+      border-radius: 8px;
+      background: rgba(183, 243, 93, 0.07);
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .generator-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
     .compact-actions {
       display: flex;
       flex-wrap: wrap;
@@ -648,59 +735,148 @@
       margin-top: 2px;
     }
 
-    .generator-actions {
-      margin-top: 2px;
+    .generator-actions .btn {
+      flex: 1 1 0;
+      justify-content: center;
     }
 
     .generator-result {
-      margin-top: 4px;
       display: grid;
       gap: 10px;
     }
 
+    .generator-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 12px;
+      align-items: center;
+    }
+
+    .generator-count {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .saved-link {
+      color: var(--leaf);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .result-slot {
+      display: grid;
+      gap: 8px;
+    }
+
+    .result-slot.result-slot--primary {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slot-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(183, 243, 93, 0.16);
+      background: rgba(183, 243, 93, 0.08);
+      color: var(--leaf);
+      font-size: 0.72rem;
+      font-weight: 800;
+      width: max-content;
+      max-width: 100%;
+    }
+
+    .result-slot--primary .slot-label {
+      background: linear-gradient(90deg, rgba(255, 122, 28, 0.18), rgba(183, 243, 93, 0.14));
+      border-color: rgba(255, 122, 28, 0.26);
+      color: #ffe3bc;
+    }
+
+    .result-slot--primary::before {
+      content: "Recommended";
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(255, 122, 28, 0.14);
+      color: #ffd9b0;
+      font-size: 0.7rem;
+      font-weight: 800;
+      width: max-content;
+      margin-bottom: -2px;
+    }
+
     .result-card {
+      position: relative;
+      min-height: 226px;
+      overflow: hidden;
       border: 1px solid rgba(255, 122, 28, 0.28);
       border-radius: 8px;
-      background: linear-gradient(180deg, rgba(255, 122, 28, 0.12), rgba(247, 235, 212, 0.04));
-      padding: 16px;
+      background:
+        linear-gradient(180deg, rgba(255, 122, 28, 0.13), rgba(247, 235, 212, 0.035)),
+        rgba(17, 21, 20, 0.52);
+      box-shadow: inset 0 1px 0 rgba(247, 235, 212, 0.05);
+      padding: 12px;
+      display: grid;
+      align-content: start;
+    }
+
+    .result-slot--primary .result-card {
+      min-height: 246px;
+      border-color: rgba(255, 122, 28, 0.44);
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 28, 0.18), transparent 44%),
+        linear-gradient(180deg, rgba(255, 122, 28, 0.17), rgba(247, 235, 212, 0.045)),
+        rgba(17, 21, 20, 0.62);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 240, 217, 0.08);
+    }
+
+    .result-slot:not(.result-slot--primary) .result-card {
+      background:
+        linear-gradient(180deg, rgba(247, 235, 212, 0.04), rgba(247, 235, 212, 0.02)),
+        rgba(17, 21, 20, 0.42);
+      border-color: rgba(247, 235, 212, 0.12);
+      box-shadow: inset 0 1px 0 rgba(247, 235, 212, 0.04);
     }
 
     .result-card strong {
       display: block;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.18rem;
-      line-height: 1.2;
+      font-size: 0.96rem;
+      line-height: 1.16;
+    }
+
+    .result-slot--primary .result-card strong {
+      font-size: 1.08rem;
+      line-height: 1.14;
     }
 
     .result-card p {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       color: var(--muted);
-    }
-
-    .result-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .result-tip {
-      color: var(--muted);
-      font-size: 0.92rem;
-      min-height: 1.4em;
+      font-size: 0.88rem;
+      line-height: 1.42;
     }
 
     .result-status {
       margin: 0;
       color: var(--leaf);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       min-height: 1.4em;
-    }
-
-    .result-card {
-      position: relative;
-      min-height: 228px;
-      overflow: hidden;
     }
 
     .result-card.is-thinking::after {
@@ -714,28 +890,327 @@
     }
 
     .result-body {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       color: var(--paper);
+      font-size: 0.87rem;
+      line-height: 1.46;
+    }
+
+    .result-slot--primary .result-body {
+      color: #fff3df;
     }
 
     .result-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 6px;
+      margin-top: 10px;
     }
 
     .result-chip {
       display: inline-flex;
       align-items: center;
-      min-height: 30px;
-      padding: 0 10px;
-      border-radius: 8px;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
       border: 1px solid rgba(247, 235, 212, 0.18);
       background: rgba(17, 21, 20, 0.46);
       color: var(--paper);
-      font-size: 0.83rem;
+      font-size: 0.74rem;
       font-weight: 700;
+    }
+
+    .result-slot--primary .result-chip {
+      border-color: rgba(255, 122, 28, 0.22);
+      background: rgba(255, 122, 28, 0.09);
+      color: #fff1da;
+    }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .result-tip {
+      color: var(--muted);
+      font-size: 0.88rem;
+      min-height: 1.4em;
+      margin: 0;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .result-action {
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 235, 212, 0.16);
+      background: rgba(17, 21, 20, 0.46);
+      color: var(--paper);
+      cursor: pointer;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .result-slot--primary .result-action:first-child,
+    .result-slot--primary .result-action:nth-child(2) {
+      border-color: rgba(255, 122, 28, 0.2);
+      background: rgba(255, 122, 28, 0.08);
+    }
+
+    .result-action.is-saved {
+      border-color: rgba(183, 243, 93, 0.42);
+      color: var(--leaf);
+    }
+
+    .planning-utilities {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .utility-panel {
+      padding: 0;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(247, 235, 212, 0.04), rgba(247, 235, 212, 0.02)),
+        rgba(247, 235, 212, 0.045);
+    }
+
+    .utility-panel summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .utility-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .utility-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 122, 28, 0.2);
+      background: rgba(17, 21, 20, 0.5);
+      color: var(--pumpkin);
+      box-shadow: inset 0 1px 0 rgba(247, 235, 212, 0.06);
+    }
+
+    .utility-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .utility-summary {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .utility-summary strong {
+      font-family: "Trebuchet MS", "Aptos", sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.08;
+    }
+
+    .utility-summary span {
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.3;
+    }
+
+    .utility-metric {
+      color: var(--leaf);
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(183, 243, 93, 0.14);
+      background: rgba(183, 243, 93, 0.08);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .utility-panel summary::after {
+      content: "+";
+      color: var(--paper);
+      font-size: 1rem;
+      line-height: 1;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 235, 212, 0.14);
+      background: rgba(17, 21, 20, 0.45);
+      display: grid;
+      place-items: center;
+    }
+
+    .utility-panel[open] summary::after {
+      content: "-";
+    }
+
+    .utility-body {
+      padding: 0 14px 14px;
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .utility-body .muted {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .saved-panel,
+    .tracker-panel {
+      display: grid;
+      gap: 10px;
+    }
+
+    .saved-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .saved-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(17, 21, 20, 0.38);
+      padding: 10px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .saved-item strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .saved-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .saved-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .saved-empty {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .tracker-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .tracker-progress {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .tracker-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(247, 235, 212, 0.08);
+      overflow: hidden;
+    }
+
+    .tracker-bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pumpkin), var(--leaf));
+      transition: width 180ms ease;
+    }
+
+    .tracker-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .tracker-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(17, 21, 20, 0.34);
+    }
+
+    .tracker-item input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--pumpkin);
+      flex: 0 0 auto;
+    }
+
+    .tracker-item label {
+      color: var(--paper);
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 0;
+      font-size: 0.92rem;
+    }
+
+    .tracker-item small {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+      font-size: 0.8rem;
+    }
+
+    .tracker-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .lookup-panel {
+      display: grid;
+      gap: 12px;
+    }
+
+    .lookup-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .lookup-result {
+      margin: 0;
+      color: var(--paper);
+      font-size: 0.9rem;
     }
 
     @keyframes scan-line {
@@ -834,12 +1309,17 @@
       .timer-grid,
       .timeline,
       .ideas-grid,
-      .grid.three {
+      .results-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
       .tools-grid {
         grid-template-columns: 1fr 1fr;
+      }
+
+      .generator-grid,
+      .planning-utilities {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -938,9 +1418,22 @@
       .tools-grid,
       .ideas-grid,
       .faq-grid,
-      .grid.three,
-      .control-grid {
+      .control-grid,
+      .results-grid {
         grid-template-columns: 1fr;
+      }
+
+      .generator-head {
+        display: grid;
+      }
+
+      .generator-jump {
+        width: max-content;
+      }
+
+      .utility-panel summary {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: start;
       }
 
       .timer-box {
@@ -1125,7 +1618,251 @@
       </div>
     </section>
 
-    <section class="section" id="planning-tools"><div class="section-inner"><div class="section-title"><h2>Halloween Planning Tools</h2><p>Small utilities for planning costumes, printing the countdown, and checking local trick-or-treat updates.</p></div><div class="grid three"><form class="tool-panel generator-form" data-costume-generator><span class="pill">AI-style generator</span><h3>Costume Idea Generator</h3><p class="muted">Mix audience, vibe, effort, weather, and safety into a fast local generator with hundreds of Halloween directions.</p><div class="control-grid"><div class="field"><label class="field-label" for="costumeAudience">Who is it for?</label><select id="costumeAudience" name="audience" data-costume-input><option value="family">Family group</option><option value="kids">Kids</option><option value="couples">Couples</option><option value="teens">Teens</option><option value="adults">Adults</option><option value="classroom">Classroom group</option></select></div><div class="field"><label class="field-label" for="costumeStyle">What vibe?</label><select id="costumeStyle" name="style" data-costume-input><option value="funny">Funny</option><option value="spooky">Spooky</option><option value="cute">Cute</option><option value="classic">Classic</option><option value="creative">Creative</option><option value="pop">Pop culture</option></select></div><div class="field"><label class="field-label" for="costumeEffort">How much effort?</label><select id="costumeEffort" name="effort" data-costume-input><option value="last-minute">Last-minute</option><option value="easy">Easy</option><option value="medium">Medium effort</option><option value="statement">Statement look</option></select></div><div class="field"><label class="field-label" for="costumeWeather">Any weather need?</label><select id="costumeWeather" name="weather" data-costume-input><option value="warm">Warm layers</option><option value="indoor">Indoor party</option><option value="walking">Walking outside</option><option value="mild">Mild weather</option></select></div><div class="field"><label class="field-label" for="costumeSafety">Special constraint</label><select id="costumeSafety" name="safety" data-costume-input><option value="school-safe">School-safe</option><option value="no-makeup">No makeup</option><option value="allergy-safe">Low-contact / allergy-aware</option><option value="budget">Budget-friendly</option><option value="photo">Photo-friendly</option></select></div><div class="field"><label class="field-label" for="costumeColor">Color palette</label><select id="costumeColor" name="color" data-costume-input><option value="orange-black">Orange and black</option><option value="moonlight">Moonlight silver</option><option value="forest">Forest green</option><option value="candy">Candy bright</option><option value="vintage">Vintage neutrals</option></select></div></div><div class="compact-actions generator-actions"><button class="btn primary" type="button" data-costume-generate>Generate idea</button><button class="btn" type="button" data-costume-refresh>Another one</button></div><div class="generator-result"><p class="result-status" data-costume-status>Ready to generate from a large local idea set.</p><div class="result-card" data-costume-card aria-live="polite"><strong data-costume-output>Choose your filters, then generate a costume idea.</strong><p data-costume-details>You will get a named concept, a quick build plan, and styling notes matched to your filters.</p><p class="result-body" data-costume-body>Everything runs from a static local idea engine, so it stays fast on a pure front-end site.</p><div class="result-list" data-costume-pieces><span class="result-chip">Warm-layer friendly</span><span class="result-chip">Readable silhouette</span><span class="result-chip">Simple prop hook</span><span class="result-chip">Photo-ready finish</span></div></div><div class="result-meta" data-costume-tags><span class="pill orange">Family</span><span class="pill">Funny</span><span class="pill">Easy</span><span class="pill">Warm layers</span></div><p class="result-tip" data-costume-fallback hidden>We widened the match pool to keep this answer useful.</p></div></form><form class="tool-panel" data-trick-form><span class="pill">Local lookup</span><h3>Trick-or-Treat Times</h3><label for="cityLookup">City or neighborhood</label><input id="cityLookup" name="city" placeholder="Example: Austin, TX"><div class="compact-actions"><button class="btn primary" type="submit">Check sources</button><a class="btn" href="trick-or-treat-times/index.html">Open guide</a><a class="btn" href="halloween-planning-checklist/index.html">Checklist</a></div><p class="result" data-trick-result>Enter a place to get official-source guidance.</p></form><div class="tool-panel"><span class="pill">Printable</span><h3>Printable Countdown</h3><p class="muted">Print a clean countdown view for a classroom, fridge, or planning board.</p><div class="compact-actions"><button class="btn primary" type="button" data-print-button>Print countdown</button><button class="btn" type="button" data-theme-toggle>Toggle theme</button><a class="btn" href="printable-halloween-countdown/index.html">Printable page</a></div></div></div></div></section>
+    <section class="section" id="planning-tools">
+      <div class="section-inner">
+        <div class="section-title">
+          <h2>Halloween Planning Tools</h2>
+          <p>Use one compact planning area for costume ideas, progress tracking, saved picks, and local night-of reminders.</p>
+        </div>
+        <div class="planning-shell">
+          <div class="tool-panel planning-hero">
+            <div class="generator-head">
+              <div class="generator-intro">
+                <span class="pill">AI-style generator</span>
+                <h3>Costume Idea Generator</h3>
+                <p class="muted">Mix audience, vibe, effort, weather, and safety into a fast local generator. The main planner stays visible; the supporting tools live just below.</p>
+              </div>
+              <a class="generator-jump" href="#saved-ideas">Saved ideas</a>
+            </div>
+            <form class="generator-form" data-costume-generator>
+              <div class="quick-picks" aria-label="Quick costume presets">
+                <button class="quick-pick" type="button" data-costume-preset="kids-spooky">Kids + spooky</button>
+                <button class="quick-pick" type="button" data-costume-preset="family-warm">Family + warm layers</button>
+                <button class="quick-pick" type="button" data-costume-preset="last-minute">Last-minute</button>
+                <button class="quick-pick" type="button" data-costume-preset="school-safe">School-safe</button>
+                <button class="quick-pick" type="button" data-costume-preset="couples-photo">Couples + photo</button>
+              </div>
+              <div class="generator-grid">
+                <div class="control-grid">
+                  <div class="field">
+                    <label class="field-label" for="costumeAudience">Who is it for?</label>
+                    <select id="costumeAudience" name="audience" data-costume-input>
+                      <option value="family">Family group</option>
+                      <option value="kids">Kids</option>
+                      <option value="couples">Couples</option>
+                      <option value="teens">Teens</option>
+                      <option value="adults">Adults</option>
+                      <option value="classroom">Classroom group</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="costumeStyle">What vibe?</label>
+                    <select id="costumeStyle" name="style" data-costume-input>
+                      <option value="funny">Funny</option>
+                      <option value="spooky">Spooky</option>
+                      <option value="cute">Cute</option>
+                      <option value="classic">Classic</option>
+                      <option value="creative">Creative</option>
+                      <option value="pop">Pop culture</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="costumeEffort">How much effort?</label>
+                    <select id="costumeEffort" name="effort" data-costume-input>
+                      <option value="last-minute">Last-minute</option>
+                      <option value="easy">Easy</option>
+                      <option value="medium">Medium effort</option>
+                      <option value="statement">Statement look</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="costumeWeather">Any weather need?</label>
+                    <select id="costumeWeather" name="weather" data-costume-input>
+                      <option value="warm">Warm layers</option>
+                      <option value="indoor">Indoor party</option>
+                      <option value="walking">Walking outside</option>
+                      <option value="mild">Mild weather</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="costumeSafety">Special constraint</label>
+                    <select id="costumeSafety" name="safety" data-costume-input>
+                      <option value="school-safe">School-safe</option>
+                      <option value="no-makeup">No makeup</option>
+                      <option value="allergy-safe">Low-contact / allergy-aware</option>
+                      <option value="budget">Budget-friendly</option>
+                      <option value="photo">Photo-friendly</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="costumeColor">Color palette</label>
+                    <select id="costumeColor" name="color" data-costume-input>
+                      <option value="orange-black">Orange and black</option>
+                      <option value="moonlight">Moonlight silver</option>
+                      <option value="forest">Forest green</option>
+                      <option value="candy">Candy bright</option>
+                      <option value="vintage">Vintage neutrals</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="generator-sidecar">
+                  <div class="generator-note">
+                    <div class="result-meta" data-costume-tags>
+                      <span class="pill orange">Family</span>
+                      <span class="pill">Funny</span>
+                      <span class="pill">Easy</span>
+                      <span class="pill">Warm layers</span>
+                    </div>
+                    <p class="generator-count" data-costume-count>Three tailored options will appear here and stay saved on this device.</p>
+                    <p class="result-tip" data-costume-fallback hidden>We widened the match pool to keep these answers useful.</p>
+                  </div>
+                  <div class="compact-actions generator-actions">
+                    <button class="btn primary" type="button" data-costume-generate>Generate ideas</button>
+                    <button class="btn" type="button" data-costume-refresh>Another set</button>
+                  </div>
+                </div>
+              </div>
+              <div class="generator-result">
+                <div class="generator-summary">
+                  <p class="result-status" data-costume-status>Ready to generate from a large local idea set.</p>
+                  <a class="saved-link" href="#saved-ideas">Jump to shortlist</a>
+                </div>
+                <div class="results-grid" data-costume-results>
+                  <article class="result-slot result-slot--primary">
+                    <span class="slot-label">Best match</span>
+                    <div class="result-card">
+                      <strong>Choose your filters</strong>
+                      <p>You will get a matched idea here.</p>
+                      <p class="result-body">We will also show build notes and a short materials direction.</p>
+                      <div class="result-list">
+                        <span class="result-chip">Audience fit</span>
+                        <span class="result-chip">Weather fit</span>
+                        <span class="result-chip">Simple prop</span>
+                        <span class="result-chip">Photo-ready</span>
+                      </div>
+                      <div class="result-actions">
+                        <button class="result-action" type="button" disabled>Copy</button>
+                        <button class="result-action" type="button" disabled>Save</button>
+                        <button class="result-action" type="button" disabled>Try similar</button>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="result-slot">
+                    <span class="slot-label">Lower effort</span>
+                    <div class="result-card">
+                      <strong>Generate a set</strong>
+                      <p>The easier option will appear here.</p>
+                      <p class="result-body">This version aims for faster setup and fewer materials.</p>
+                      <div class="result-list">
+                        <span class="result-chip">Low prep</span>
+                        <span class="result-chip">Simple layers</span>
+                        <span class="result-chip">Quick prop</span>
+                        <span class="result-chip">Easy to wear</span>
+                      </div>
+                      <div class="result-actions">
+                        <button class="result-action" type="button" disabled>Copy</button>
+                        <button class="result-action" type="button" disabled>Save</button>
+                        <button class="result-action" type="button" disabled>Try similar</button>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="result-slot">
+                    <span class="slot-label">More creative</span>
+                    <div class="result-card">
+                      <strong>Need something bolder?</strong>
+                      <p>The more creative option will appear here.</p>
+                      <p class="result-body">This slot leans more visual and more distinctive.</p>
+                      <div class="result-list">
+                        <span class="result-chip">Statement prop</span>
+                        <span class="result-chip">Stronger styling</span>
+                        <span class="result-chip">Color story</span>
+                        <span class="result-chip">Photo-first</span>
+                      </div>
+                      <div class="result-actions">
+                        <button class="result-action" type="button" disabled>Copy</button>
+                        <button class="result-action" type="button" disabled>Save</button>
+                        <button class="result-action" type="button" disabled>Try similar</button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="planning-utilities">
+            <details class="tool-panel utility-panel" id="prep-tracker">
+              <summary>
+                <span class="utility-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div class="utility-summary">
+                  <strong>Prep tracker</strong>
+                  <span>Keep your progress locally in this browser.</span>
+                </div>
+                <span class="utility-metric" data-tracker-progress>0 / 6 done</span>
+              </summary>
+              <div class="utility-body tracker-panel">
+                <p class="muted">Tick off the essentials without leaving the page.</p>
+                <div class="tracker-bar" aria-hidden="true"><span data-tracker-bar></span></div>
+                <div class="tracker-list" data-tracker-list>
+                  <div class="tracker-item"><input id="tracker-costume" type="checkbox" data-tracker-item="costume"><label for="tracker-costume">Costume picked<small>Choose the final idea or save your shortlist.</small></label></div>
+                  <div class="tracker-item"><input id="tracker-candy" type="checkbox" data-tracker-item="candy"><label for="tracker-candy">Candy bought<small>Estimate how much to buy before Halloween week.</small></label></div>
+                  <div class="tracker-item"><input id="tracker-decor" type="checkbox" data-tracker-item="decor"><label for="tracker-decor">Decorations ready<small>Porch, classroom, party, or apartment setup checked.</small></label></div>
+                  <div class="tracker-item"><input id="tracker-route" type="checkbox" data-tracker-item="route"><label for="tracker-route">Route or plan confirmed<small>Trick-or-treat area, party host, or guest plan confirmed.</small></label></div>
+                  <div class="tracker-item"><input id="tracker-weather" type="checkbox" data-tracker-item="weather"><label for="tracker-weather">Weather checked<small>Make sure layers and shoes match the forecast.</small></label></div>
+                  <div class="tracker-item"><input id="tracker-camera" type="checkbox" data-tracker-item="camera"><label for="tracker-camera">Photos and phone ready<small>Charge devices and clear storage before the event.</small></label></div>
+                </div>
+                <p class="tracker-note" data-tracker-note>Your progress is stored locally in this browser.</p>
+              </div>
+            </details>
+
+            <details class="tool-panel utility-panel" id="saved-ideas">
+              <summary>
+                <span class="utility-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </span>
+                <div class="utility-summary">
+                  <strong>Saved costume shortlist</strong>
+                  <span>Keep your best ideas and reopen them later.</span>
+                </div>
+                <span class="utility-metric">Local save</span>
+              </summary>
+              <div class="utility-body saved-panel">
+                <p class="muted">Saved ideas stay on this device, so returning visitors can pick up where they left off.</p>
+                <div class="saved-list" data-saved-list>
+                  <p class="saved-empty">No saved costume ideas yet.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="tool-panel utility-panel" id="trick-times">
+              <summary>
+                <span class="utility-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 21a8 8 0 1 0-8-8c0 5 8 8 8 8Zm0-11.5v4m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div class="utility-summary">
+                  <strong>Local trick-or-treat hours</strong>
+                  <span>Quick reminder on where to verify times.</span>
+                </div>
+                <span class="utility-metric">Night-of help</span>
+              </summary>
+              <div class="utility-body lookup-panel">
+                <p class="muted">Enter your city or neighborhood to get a simple next-step reminder.</p>
+                <form class="lookup-form" data-trick-form>
+                  <div class="field">
+                    <label class="field-label" for="trickCity">City or area</label>
+                    <input id="trickCity" type="text" placeholder="Columbus, OH">
+                  </div>
+                  <button class="btn" type="submit">Check reminder</button>
+                </form>
+                <p class="lookup-result" data-trick-result>Most cities publish official trick-or-treat hours in October on city, police, school, or neighborhood pages.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="planner">
       <div class="section-inner">
