@@ -568,6 +568,186 @@
       gap: 12px;
     }
 
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .generator-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .field-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .tool-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(247, 235, 212, 0.055);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .tool-panel h3 {
+      font-size: 1.3rem;
+      margin-top: 8px;
+    }
+
+    .tool-panel .muted {
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    .tool-panel label {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .tool-panel input,
+    .tool-panel select {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(17, 21, 20, 0.74);
+      color: var(--paper);
+      padding: 0 12px;
+      font: inherit;
+    }
+
+    .tool-panel option {
+      color: #161311;
+    }
+
+    .compact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .generator-actions {
+      margin-top: 2px;
+    }
+
+    .generator-result {
+      margin-top: 4px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .result-card {
+      border: 1px solid rgba(255, 122, 28, 0.28);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255, 122, 28, 0.12), rgba(247, 235, 212, 0.04));
+      padding: 16px;
+    }
+
+    .result-card strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+
+    .result-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .result-tip {
+      color: var(--muted);
+      font-size: 0.92rem;
+      min-height: 1.4em;
+    }
+
+    .result-status {
+      margin: 0;
+      color: var(--leaf);
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-height: 1.4em;
+    }
+
+    .result-card {
+      position: relative;
+      min-height: 228px;
+      overflow: hidden;
+    }
+
+    .result-card.is-thinking::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(183, 243, 93, 0.1), transparent);
+      transform: translateX(-120%);
+      animation: scan-line 1.15s linear infinite;
+      pointer-events: none;
+    }
+
+    .result-body {
+      margin: 10px 0 0;
+      color: var(--paper);
+    }
+
+    .result-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .result-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(247, 235, 212, 0.18);
+      background: rgba(17, 21, 20, 0.46);
+      color: var(--paper);
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    @keyframes scan-line {
+      0% {
+        transform: translateX(-120%);
+      }
+
+      100% {
+        transform: translateX(120%);
+      }
+    }
+
     details.faq-item {
       padding: 0;
       overflow: hidden;
@@ -653,7 +833,8 @@
       .facts-grid,
       .timer-grid,
       .timeline,
-      .ideas-grid {
+      .ideas-grid,
+      .grid.three {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -756,7 +937,9 @@
       .timeline,
       .tools-grid,
       .ideas-grid,
-      .faq-grid {
+      .faq-grid,
+      .grid.three,
+      .control-grid {
         grid-template-columns: 1fr;
       }
 
@@ -942,7 +1125,7 @@
       </div>
     </section>
 
-    <section class="section" id="planning-tools"><div class="section-inner"><div class="section-title"><h2>Halloween Planning Tools</h2><p>Small utilities for planning costumes, printing the countdown, and checking local trick-or-treat updates.</p></div><div class="grid three"><div class="tool-panel"><span class="pill">Generator</span><h3>Costume Idea Generator</h3><p class="muted">Get a quick costume idea for family, school, or last-minute planning.</p><div class="compact-actions"><button class="btn primary" type="button" data-costume-generate>Generate idea</button></div><p class="result" data-costume-output>Click generate to get an idea.</p></div><form class="tool-panel" data-trick-form><span class="pill">Local lookup</span><h3>Trick-or-Treat Times</h3><label for="cityLookup">City or neighborhood</label><input id="cityLookup" name="city" placeholder="Example: Austin, TX"><div class="compact-actions"><button class="btn primary" type="submit">Check sources</button><a class="btn" href="trick-or-treat-times/index.html">Open guide</a><a class="btn" href="halloween-planning-checklist/index.html">Checklist</a></div><p class="result" data-trick-result>Enter a place to get official-source guidance.</p></form><div class="tool-panel"><span class="pill">Printable</span><h3>Printable Countdown</h3><p class="muted">Print a clean countdown view for a classroom, fridge, or planning board.</p><div class="compact-actions"><button class="btn primary" type="button" data-print-button>Print countdown</button><button class="btn" type="button" data-theme-toggle>Toggle theme</button><a class="btn" href="printable-halloween-countdown/index.html">Printable page</a></div></div></div></div></section>
+    <section class="section" id="planning-tools"><div class="section-inner"><div class="section-title"><h2>Halloween Planning Tools</h2><p>Small utilities for planning costumes, printing the countdown, and checking local trick-or-treat updates.</p></div><div class="grid three"><form class="tool-panel generator-form" data-costume-generator><span class="pill">AI-style generator</span><h3>Costume Idea Generator</h3><p class="muted">Mix audience, vibe, effort, weather, and safety into a fast local generator with hundreds of Halloween directions.</p><div class="control-grid"><div class="field"><label class="field-label" for="costumeAudience">Who is it for?</label><select id="costumeAudience" name="audience" data-costume-input><option value="family">Family group</option><option value="kids">Kids</option><option value="couples">Couples</option><option value="teens">Teens</option><option value="adults">Adults</option><option value="classroom">Classroom group</option></select></div><div class="field"><label class="field-label" for="costumeStyle">What vibe?</label><select id="costumeStyle" name="style" data-costume-input><option value="funny">Funny</option><option value="spooky">Spooky</option><option value="cute">Cute</option><option value="classic">Classic</option><option value="creative">Creative</option><option value="pop">Pop culture</option></select></div><div class="field"><label class="field-label" for="costumeEffort">How much effort?</label><select id="costumeEffort" name="effort" data-costume-input><option value="last-minute">Last-minute</option><option value="easy">Easy</option><option value="medium">Medium effort</option><option value="statement">Statement look</option></select></div><div class="field"><label class="field-label" for="costumeWeather">Any weather need?</label><select id="costumeWeather" name="weather" data-costume-input><option value="warm">Warm layers</option><option value="indoor">Indoor party</option><option value="walking">Walking outside</option><option value="mild">Mild weather</option></select></div><div class="field"><label class="field-label" for="costumeSafety">Special constraint</label><select id="costumeSafety" name="safety" data-costume-input><option value="school-safe">School-safe</option><option value="no-makeup">No makeup</option><option value="allergy-safe">Low-contact / allergy-aware</option><option value="budget">Budget-friendly</option><option value="photo">Photo-friendly</option></select></div><div class="field"><label class="field-label" for="costumeColor">Color palette</label><select id="costumeColor" name="color" data-costume-input><option value="orange-black">Orange and black</option><option value="moonlight">Moonlight silver</option><option value="forest">Forest green</option><option value="candy">Candy bright</option><option value="vintage">Vintage neutrals</option></select></div></div><div class="compact-actions generator-actions"><button class="btn primary" type="button" data-costume-generate>Generate idea</button><button class="btn" type="button" data-costume-refresh>Another one</button></div><div class="generator-result"><p class="result-status" data-costume-status>Ready to generate from a large local idea set.</p><div class="result-card" data-costume-card aria-live="polite"><strong data-costume-output>Choose your filters, then generate a costume idea.</strong><p data-costume-details>You will get a named concept, a quick build plan, and styling notes matched to your filters.</p><p class="result-body" data-costume-body>Everything runs from a static local idea engine, so it stays fast on a pure front-end site.</p><div class="result-list" data-costume-pieces><span class="result-chip">Warm-layer friendly</span><span class="result-chip">Readable silhouette</span><span class="result-chip">Simple prop hook</span><span class="result-chip">Photo-ready finish</span></div></div><div class="result-meta" data-costume-tags><span class="pill orange">Family</span><span class="pill">Funny</span><span class="pill">Easy</span><span class="pill">Warm layers</span></div><p class="result-tip" data-costume-fallback hidden>We widened the match pool to keep this answer useful.</p></div></form><form class="tool-panel" data-trick-form><span class="pill">Local lookup</span><h3>Trick-or-Treat Times</h3><label for="cityLookup">City or neighborhood</label><input id="cityLookup" name="city" placeholder="Example: Austin, TX"><div class="compact-actions"><button class="btn primary" type="submit">Check sources</button><a class="btn" href="trick-or-treat-times/index.html">Open guide</a><a class="btn" href="halloween-planning-checklist/index.html">Checklist</a></div><p class="result" data-trick-result>Enter a place to get official-source guidance.</p></form><div class="tool-panel"><span class="pill">Printable</span><h3>Printable Countdown</h3><p class="muted">Print a clean countdown view for a classroom, fridge, or planning board.</p><div class="compact-actions"><button class="btn primary" type="button" data-print-button>Print countdown</button><button class="btn" type="button" data-theme-toggle>Toggle theme</button><a class="btn" href="printable-halloween-countdown/index.html">Printable page</a></div></div></div></div></section>
 
     <section class="section" id="planner">
       <div class="section-inner">
